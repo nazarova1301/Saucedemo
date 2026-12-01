@@ -6,19 +6,18 @@ import org.openqa.selenium.WebDriver;
 /**
  * Страница авторизации */
 
-public class LoginPage {
+public class LoginPage extends BasePage {
     private final By loginInput = By.id("user-name");
     private final By passwordInput = By.id("password");
     private final By submitBtn = By.id("login-button");
-    private final By error = By.cssSelector("h3[data-test='error']");
-    WebDriver driver;
+    private final By error = By.cssSelector(String.format(DATA_TEST_PATTERN, "error"));
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
     public void open() {
-        driver.get("https://www.saucedemo.com/");
+        driver.get(BASE_URL);
     }
 
     public void login(String username, String password) {
