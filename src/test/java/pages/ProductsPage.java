@@ -7,9 +7,11 @@ import org.openqa.selenium.WebDriver;
  * Страница каталога */
 
 public class ProductsPage extends BasePage {
+    private static final String ADD_TO_CART =
+            "//*[text()='%s']//ancestor::div[@class='inventory_item']//child::button[text()='Add to cart']";
     private final By title = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
-    private final By addBtn = By.cssSelector(DATA_TEST_PATTERN.formatted("add-to-cart-sauce-labs-backpack"));
     private final By itemsCountInCart = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
+    private final By cartButton = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-link"));
 
     public ProductsPage(WebDriver driver) {
         super(driver);
@@ -27,15 +29,24 @@ public class ProductsPage extends BasePage {
         return driver.getCurrentUrl();
     }
 
-    public void addToCart() {
-        driver.findElement(addBtn).click();
+    public void addProductToCart(String goodsName) {
+        By addToCartButton = By.xpath(ADD_TO_CART.formatted(goodsName));
+        driver.findElement(addToCartButton).click();
     }
 
-    public boolean itemsCountVisible() {
+    public boolean itemsCounterVisible() {
         return driver.findElement(itemsCountInCart).isDisplayed();
     }
 
-    public String getCountItems() {
-        return driver.findElement(itemsCountInCart).getText();
+    public String checkCounterColor() {
+        return driver.findElement(itemsCountInCart).getCssValue("background-color");
+    }
+
+    public int getCounterItems() {
+        return Integer.parseInt(driver.findElement(itemsCountInCart).getText());
+    }
+
+    public void switchToCart() {
+        driver.findElement(cartButton).click();
     }
 }
