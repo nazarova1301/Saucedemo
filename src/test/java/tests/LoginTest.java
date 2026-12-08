@@ -1,29 +1,29 @@
 package tests;
 
+import enums.LoginCase;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-
+import org.junit.jupiter.params.provider.EnumSource;
+import user.User;
+import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.*;
+import static pages.BasePage.CATALOG_URL;
+import static user.UserFactory.withAdminPermission;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
 
-    @ParameterizedTest(name = "Проверка входа: логин {0} и пароль {1}")
+    @ParameterizedTest(name = "Проверка входа: {0}")
+    @EnumSource(LoginCase.class)
     @Order(2)
-    @CsvSource({
-            "locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
-            "Standard_user, secret_sauce, 'Epic sadface: Username and password do not match any user in this service'",
-            "'', secret_sauce, 'Epic sadface: Username is required'",
-            "standard_user, '', 'Epic sadface: Password is required'"
-    })
 
-    public void incorrectLogin(String username, String password, String expectedError) {
+    public void incorrectLogin(LoginCase loginCase) {
         loginPage.open();
-        loginPage.login(username, password);
+        User testUser = new User(loginCase.getUserName(), loginCase.getPassword());
+        loginPage.login(testUser);
 
         assertTrue(loginPage.errorMsgVisible());
-        assertEquals(loginPage.getErrorMsgText(), expectedError);
+        assertEquals(loginCase.getErrorMessage(), loginPage.getErrorMsgText());
     }
 
     @RepeatedTest(3)
@@ -31,12 +31,13 @@ public class LoginTest extends BaseTest {
     @Order(1)
     public void correctLogin() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
 
-        assertEquals("https://www.saucedemo.com/inventory.html", productsPage.getCurrentUrl());
+        assertEquals(CATALOG_URL, productsPage.getCurrentUrl());
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
 
         assertTrue(productsPage.pageTitleVisible());
-        assertEquals("Products", productsPage.getTitleText());
+        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(),
+                "Заголовок страницы не соответствует");
     }
 }

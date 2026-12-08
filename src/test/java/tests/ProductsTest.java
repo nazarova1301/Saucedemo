@@ -1,31 +1,31 @@
 package tests;
 
 import org.junit.jupiter.api.*;
-
 import java.util.List;
-
+import static enums.ColorButton.CART_COUNTER;
+import static enums.ProductName.*;
+import static enums.TitleNaming.CART;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.withAdminPermission;
 
 public class ProductsTest extends BaseTest {
     List<String> goodsList =
-            List.of("Sauce Labs Bike Light",
-                    "Sauce Labs Fleece Jacket",
-                    "Test.allTheThings() T-Shirt (Red)");
+            List.of(PRODUCT_2.getProductName(), PRODUCT_4.getProductName(), PRODUCT_6.getProductName());
 
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
     }
 
     @Test
     @DisplayName("Проверка добавления одного товара в корзину")
     public void addProductToCart() {
-        productsPage.addProductToCart("Sauce Labs Bike Light");
+        productsPage.addProductToCart(PRODUCT_2.getProductName());
 
         assertTrue(productsPage.itemsCounterVisible());
-        assertEquals("rgba(226, 35, 26, 1)", productsPage.checkCounterColor());
+        assertEquals(CART_COUNTER.getDisplayColor(), productsPage.checkCounterColor());
         assertEquals(1, productsPage.getCounterItems());
     }
 
@@ -37,7 +37,7 @@ public class ProductsTest extends BaseTest {
         }
 
         assertTrue(productsPage.itemsCounterVisible());
-        assertEquals("rgba(226, 35, 26, 1)", productsPage.checkCounterColor());
+        assertEquals(CART_COUNTER.getDisplayColor(), productsPage.checkCounterColor());
         assertEquals(goodsList.size(), productsPage.getCounterItems());
     }
 
@@ -47,7 +47,7 @@ public class ProductsTest extends BaseTest {
         productsPage.switchToCart();
 
         assertTrue(cartPage.pageTitleVisible());
-        assertEquals("Your Cart", cartPage.getTitleText());
+        assertEquals(CART.getDisplayName(), cartPage.getTitleText());
     }
 
     @Test

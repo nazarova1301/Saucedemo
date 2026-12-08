@@ -3,16 +3,17 @@ package tests;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
+import static enums.ColorButton.CHECKOUT_BUTTON;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.withAdminPermission;
 
 public class CartTest extends BaseTest {
 
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
     }
 
     @Test
@@ -21,6 +22,6 @@ public class CartTest extends BaseTest {
         productsPage.switchToCart();
 
         assertTrue(cartPage.checkoutButtonIsVisible());
-        assertEquals("rgba(61, 220, 145, 1)", cartPage.checkoutButtonColor());
+        assertEquals(CHECKOUT_BUTTON.getDisplayColor(), cartPage.checkoutButtonColor());
     }
 }
