@@ -2,9 +2,11 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
- * Страница каталога */
+ * Страница каталога
+ */
 
 public class ProductsPage extends BasePage {
     private static final String ADD_TO_CART =
@@ -12,6 +14,7 @@ public class ProductsPage extends BasePage {
     private final By title = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
     private final By itemsCountInCart = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
     private final By cartButton = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-link"));
+    private final By checkoutButton = By.cssSelector(DATA_TEST_PATTERN.formatted("checkout"));
 
     public ProductsPage(WebDriver driver) {
         super(driver);
@@ -48,5 +51,6 @@ public class ProductsPage extends BasePage {
 
     public void switchToCart() {
         driver.findElement(cartButton).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(checkoutButton));
     }
 }
