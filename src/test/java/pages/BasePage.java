@@ -7,7 +7,6 @@ import java.time.Duration;
 
 public abstract class BasePage {
     public static final String BASE_URL = PropertyReader.getProperty("saucedemo.url");
-    public static final String CATALOG_URL = PropertyReader.getProperty("saucedemo.url.products");
     public static final String DATA_TEST_PATTERN = "[data-test='%s']";
     protected WebDriver driver;
     protected WebDriverWait wait;
