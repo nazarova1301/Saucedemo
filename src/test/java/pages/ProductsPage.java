@@ -5,7 +5,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
- * Страница каталога */
+ * Страница каталога
+ */
 
 public class ProductsPage extends BasePage {
     private static final String ADD_TO_CART =

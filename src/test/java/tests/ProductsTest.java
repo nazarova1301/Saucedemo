@@ -1,7 +1,9 @@
 package tests;
 
 import org.junit.jupiter.api.*;
+
 import java.util.List;
+
 import static enums.ColorButton.CART_COUNTER;
 import static enums.ProductName.*;
 import static enums.TitleNaming.CART;

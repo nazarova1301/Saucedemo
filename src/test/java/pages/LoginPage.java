@@ -5,7 +5,8 @@ import org.openqa.selenium.WebDriver;
 import user.User;
 
 /**
- * Страница авторизации */
+ * Страница авторизации
+ */
 
 public class LoginPage extends BasePage {
     private final By loginInput = By.id("user-name");

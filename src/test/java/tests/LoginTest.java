@@ -5,6 +5,7 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import user.User;
+
 import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.*;
 import static pages.BasePage.BASE_URL;
@@ -33,7 +34,7 @@ public class LoginTest extends BaseTest {
         loginPage.open();
         loginPage.login(withAdminPermission());
 
-        assertEquals(BASE_URL+"inventory.html", productsPage.getCurrentUrl());
+        assertEquals(BASE_URL + "inventory.html", productsPage.getCurrentUrl());
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
 
         assertTrue(productsPage.pageTitleVisible());
