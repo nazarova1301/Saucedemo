@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.*;
 
 import java.util.List;
@@ -11,6 +12,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withAdminPermission;
 
+@Epic("Функционал интернет-магазина Swag Labs")
+@Feature("Страница каталога")
+@Owner("Nazarova Anna @nazarova1301")
 public class ProductsTest extends BaseTest {
     List<String> goodsList =
             List.of(PRODUCT_2.getProductName(), PRODUCT_4.getProductName(), PRODUCT_6.getProductName());
@@ -21,6 +25,9 @@ public class ProductsTest extends BaseTest {
         loginPage.login(withAdminPermission());
     }
 
+    @TmsLink("Saucedemo")
+    @Story("Добавление одного товара в корзину")
+    @Severity(SeverityLevel.BLOCKER)
     @Test
     @DisplayName("Проверка добавления одного товара в корзину")
     public void addProductToCart() {
@@ -31,6 +38,9 @@ public class ProductsTest extends BaseTest {
         assertEquals(1, productsPage.getCounterItems());
     }
 
+    @TmsLink("Saucedemo")
+    @Story("Добавление нескольких товаров в корзину")
+    @Severity(SeverityLevel.BLOCKER)
     @Test
     @DisplayName("Проверка добавления нескольких товаров в корзину")
     public void addFewProductsToCart() {
@@ -43,6 +53,9 @@ public class ProductsTest extends BaseTest {
         assertEquals(goodsList.size(), productsPage.getCounterItems());
     }
 
+    @TmsLink("Saucedemo")
+    @Story("Успешный переход на страницу корзины")
+    @Severity(SeverityLevel.CRITICAL)
     @Test
     @DisplayName("Проверка перехода в корзину")
     public void switchToCart() {
@@ -52,6 +65,9 @@ public class ProductsTest extends BaseTest {
         assertEquals(CART.getDisplayName(), cartPage.getTitleText());
     }
 
+    @TmsLink("Saucedemo")
+    @Story("Товары в корзине соответствуют ранее добавленным товарам из каталога")
+    @Severity(SeverityLevel.CRITICAL)
     @Test
     @DisplayName("Проверка соответствия добавленных товаров в корзине")
     public void checkCorrespondProductsToCart() {

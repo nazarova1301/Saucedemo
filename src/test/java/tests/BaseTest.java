@@ -1,22 +1,27 @@
 package tests;
 
+import io.qameta.allure.Step;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductsPage;
+import utils.AllureScreenshotExtension;
 
 import java.time.Duration;
 
+@ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
-    WebDriver driver;
+    public WebDriver driver;
     LoginPage loginPage;
     ProductsPage productsPage;
     CartPage cartPage;
 
+    @Step("Открытие браузера на полный экран в роли гостя")
     @BeforeEach
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
@@ -30,6 +35,7 @@ public class BaseTest {
         cartPage = new CartPage(driver);
     }
 
+    @Step("Закрытие браузера")
     @AfterEach
     public void tearDown() {
         driver.quit();
