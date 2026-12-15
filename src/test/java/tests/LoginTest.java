@@ -2,13 +2,13 @@ package tests;
 
 import enums.LoginCase;
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import user.User;
 
 import static enums.TitleNaming.PRODUCTS;
-import static org.junit.jupiter.api.Assertions.*;
 import static pages.BasePage.BASE_URL;
 import static user.UserFactory.withAdminPermission;
 
@@ -25,12 +25,14 @@ public class LoginTest extends BaseTest {
     @Order(2)
 
     public void incorrectLogin(LoginCase loginCase) {
+        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         User testUser = new User(loginCase.getUserName(), loginCase.getPassword());
         loginPage.login(testUser);
 
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals(loginCase.getErrorMessage(), loginPage.getErrorMsgText());
+        softly.assertThat(loginPage.errorMsgVisible()).isTrue();
+        softly.assertThat(loginCase.getErrorMessage()).isEqualTo(loginPage.getErrorMsgText());
+        softly.assertAll();
     }
 
     @TmsLink("Saucedemo")
@@ -41,14 +43,18 @@ public class LoginTest extends BaseTest {
     @Tag("Success")
     @Order(1)
     public void correctLogin() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
+        SoftAssertions softly = new SoftAssertions();
+        loginPage.open()
+                .setLoginInput(withAdminPermission())
+                .setPasswordInput(withAdminPermission())
+                .submitLogin();
 
-        assertEquals(BASE_URL + "inventory.html", productsPage.getCurrentUrl());
-        assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
+        softly.assertThat(productsPage.getCurrentUrl()).isEqualTo(BASE_URL + "inventory.html");
+        softly.assertThat(productsPage.getCurrentUrl()).contains("inventory.html");
 
-        assertTrue(productsPage.pageTitleVisible());
-        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(),
+        softly.assertThat(productsPage.pageTitleVisible()).isTrue();
+        softly.assertThat(PRODUCTS.getDisplayName()).isEqualTo(productsPage.getTitleText(),
                 "Заголовок страницы не соответствует");
+        softly.assertAll();
     }
 }

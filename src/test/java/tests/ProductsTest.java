@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.*;
 
 import java.util.List;
@@ -8,8 +9,6 @@ import java.util.List;
 import static enums.ColorButton.CART_COUNTER;
 import static enums.ProductName.*;
 import static enums.TitleNaming.CART;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withAdminPermission;
 
 @Epic("Функционал интернет-магазина Swag Labs")
@@ -31,11 +30,13 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Проверка добавления одного товара в корзину")
     public void addProductToCart() {
+        SoftAssertions softly = new SoftAssertions();
         productsPage.addProductToCart(PRODUCT_2.getProductName());
 
-        assertTrue(productsPage.itemsCounterVisible());
-        assertEquals(CART_COUNTER.getDisplayColor(), productsPage.checkCounterColor());
-        assertEquals(1, productsPage.getCounterItems());
+        softly.assertThat(productsPage.itemsCounterVisible()).isTrue();
+        softly.assertThat(CART_COUNTER.getDisplayColor()).isEqualTo(productsPage.checkCounterColor());
+        softly.assertThat(1).isEqualTo(productsPage.getCounterItems());
+        softly.assertAll();
     }
 
     @TmsLink("Saucedemo")
@@ -44,13 +45,15 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Проверка добавления нескольких товаров в корзину")
     public void addFewProductsToCart() {
+        SoftAssertions softly = new SoftAssertions();
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
 
-        assertTrue(productsPage.itemsCounterVisible());
-        assertEquals(CART_COUNTER.getDisplayColor(), productsPage.checkCounterColor());
-        assertEquals(goodsList.size(), productsPage.getCounterItems());
+        softly.assertThat(productsPage.itemsCounterVisible()).isTrue();
+        softly.assertThat(CART_COUNTER.getDisplayColor()).isEqualTo(productsPage.checkCounterColor());
+        softly.assertThat(goodsList.size()).isEqualTo(productsPage.getCounterItems());
+        softly.assertAll();
     }
 
     @TmsLink("Saucedemo")
@@ -59,10 +62,12 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Проверка перехода в корзину")
     public void switchToCart() {
+        SoftAssertions softly = new SoftAssertions();
         productsPage.switchToCart();
 
-        assertTrue(cartPage.pageTitleVisible());
-        assertEquals(CART.getDisplayName(), cartPage.getTitleText());
+        softly.assertThat(cartPage.pageTitleVisible()).isTrue();
+        softly.assertThat(CART.getDisplayName()).isEqualTo(cartPage.getTitleText());
+        softly.assertAll();
     }
 
     @TmsLink("Saucedemo")
@@ -71,12 +76,14 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Проверка соответствия добавленных товаров в корзине")
     public void checkCorrespondProductsToCart() {
+        SoftAssertions softly = new SoftAssertions();
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
         productsPage.switchToCart();
 
-        assertEquals(goodsList, cartPage.getProductsNames());
-        assertTrue(cartPage.getProductsNames().contains("Sauce Labs Fleece Jacket"));
+        softly.assertThat(goodsList).isEqualTo(cartPage.getProductsNames());
+        softly.assertThat(cartPage.getProductsNames()).contains("Sauce Labs Fleece Jacket");
+        softly.assertAll();
     }
 }

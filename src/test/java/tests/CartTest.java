@@ -1,13 +1,12 @@
 package tests;
 
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static enums.ColorButton.CHECKOUT_BUTTON;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withAdminPermission;
 
 @Epic("Функционал интернет-магазина Swag Labs")
@@ -28,9 +27,11 @@ public class CartTest extends BaseTest {
     @Test
     @DisplayName("Проверка цвета кнопки Checkout в корзине")
     public void checkoutButtonColor() {
+        SoftAssertions softly = new SoftAssertions();
         productsPage.switchToCart();
 
-        assertTrue(cartPage.checkoutButtonIsVisible());
-        assertEquals(CHECKOUT_BUTTON.getDisplayColor(), cartPage.checkoutButtonColor());
+        softly.assertThat(cartPage.checkoutButtonIsVisible()).isTrue();
+        softly.assertThat(CHECKOUT_BUTTON.getDisplayColor()).isEqualTo(cartPage.checkoutButtonColor());
+        softly.assertAll();
     }
 }
