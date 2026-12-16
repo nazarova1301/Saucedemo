@@ -15,6 +15,7 @@ import static user.UserFactory.withAdminPermission;
 @Feature("Страница каталога")
 @Owner("Nazarova Anna @nazarova1301")
 public class ProductsTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
     List<String> goodsList =
             List.of(PRODUCT_2.getProductName(), PRODUCT_4.getProductName(), PRODUCT_6.getProductName());
 
@@ -30,7 +31,6 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Проверка добавления одного товара в корзину")
     public void addProductToCart() {
-        SoftAssertions softly = new SoftAssertions();
         productsPage.addProductToCart(PRODUCT_2.getProductName());
 
         softly.assertThat(productsPage.itemsCounterVisible()).isTrue();
@@ -45,7 +45,6 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Проверка добавления нескольких товаров в корзину")
     public void addFewProductsToCart() {
-        SoftAssertions softly = new SoftAssertions();
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
@@ -62,7 +61,6 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Проверка перехода в корзину")
     public void switchToCart() {
-        SoftAssertions softly = new SoftAssertions();
         productsPage.switchToCart();
 
         softly.assertThat(cartPage.pageTitleVisible()).isTrue();
@@ -76,7 +74,6 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Проверка соответствия добавленных товаров в корзине")
     public void checkCorrespondProductsToCart() {
-        SoftAssertions softly = new SoftAssertions();
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }

@@ -17,6 +17,7 @@ import static user.UserFactory.withAdminPermission;
 @Owner("Nazarova Anna @nazarova1301")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
 
     @TmsLink("Saucedemo")
     @Story("Авторизация с невалидными данными")
@@ -25,7 +26,6 @@ public class LoginTest extends BaseTest {
     @Order(2)
 
     public void incorrectLogin(LoginCase loginCase) {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         User testUser = new User(loginCase.getUserName(), loginCase.getPassword());
         loginPage.login(testUser);
@@ -43,7 +43,6 @@ public class LoginTest extends BaseTest {
     @Tag("Success")
     @Order(1)
     public void correctLogin() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open()
                 .setLoginInput(withAdminPermission())
                 .setPasswordInput(withAdminPermission())

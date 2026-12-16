@@ -13,6 +13,7 @@ import static user.UserFactory.withAdminPermission;
 @Feature("Страница корзины")
 @Owner("Nazarova Anna @nazarova1301")
 public class CartTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
 
     @BeforeEach
     public void loginUser() {
@@ -27,7 +28,6 @@ public class CartTest extends BaseTest {
     @Test
     @DisplayName("Проверка цвета кнопки Checkout в корзине")
     public void checkoutButtonColor() {
-        SoftAssertions softly = new SoftAssertions();
         productsPage.switchToCart();
 
         softly.assertThat(cartPage.checkoutButtonIsVisible()).isTrue();
