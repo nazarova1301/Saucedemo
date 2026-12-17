@@ -24,7 +24,6 @@ public class LoginTest extends BaseTest {
     @ParameterizedTest(name = "Проверка входа: {0}")
     @EnumSource(LoginCase.class)
     @Order(2)
-
     public void incorrectLogin(LoginCase loginCase) {
         loginPage.open();
         User testUser = new User(loginCase.getUserName(), loginCase.getPassword());
